@@ -21,14 +21,14 @@
     .demo-hero .lead { max-width: 640px; margin: 14px auto 0; }
     .demo-hero__nav { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
     .flow { position: relative; margin-top: 28px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
-    .flow__row { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 34px; position: relative; }
+    .flow__row { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 26px; position: relative; }
     .flow__node { position: relative; z-index: 1; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 10px; text-align: center; transition: border-color .3s, box-shadow .3s, transform .3s; }
     .flow__node .ic { width: 40px; height: 40px; margin: 0 auto 8px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--red); border: 1px solid var(--line); }
     .flow__node b { display: block; font-size: 14px; }
     .flow__node small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
     .flow__node.is-on { border-color: var(--red); box-shadow: 0 12px 28px -16px var(--red); transform: translateY(-3px); }
     .flow__node.is-on .ic { background: var(--red); color: #fff; border-color: var(--red); }
-    .flow__node:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 34px; height: 2px; background: repeating-linear-gradient(90deg, var(--red) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: dash 1s linear infinite; opacity: .55; }
+    .flow__node:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 26px; height: 2px; background: repeating-linear-gradient(90deg, var(--red) 0 6px, transparent 6px 11px); background-size: 22px 2px; animation: dash 1s linear infinite; opacity: .55; }
     @keyframes dash { to { background-position: 22px 0; } }
     .flow__dot { position: absolute; z-index: 2; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 5px rgba(227,6,19,.18); pointer-events: none; transition: left .9s cubic-bezier(.6,0,.3,1), top .9s cubic-bezier(.6,0,.3,1); }
     .flow__side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
@@ -181,14 +181,15 @@
           <div class="flow__row">
             <div class="flow__node" data-step="0"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b>Cliente</b><small>Llama a la línea 800</small></div></div>
             <div class="flow__node" data-step="1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span><div><b>PBX de Sofía</b><small>Central on-premise recibe y enruta la llamada</small></div></div>
-            <div class="flow__node" data-step="2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><div><b>Agente IA de voz</b><small>Entiende el pedido y consulta el catálogo</small></div></div>
-            <div class="flow__node" data-step="3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><b>API Python</b><small>Valida cliente, productos y reglas de reserva</small></div></div>
-            <div class="flow__node" data-step="4"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>PostgreSQL</b><small>Guarda pedido, cliente e historial</small></div></div>
-            <div class="flow__node" data-step="5"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></span><div><b>CRM (React)</b><small>El lead aparece en el pipeline del equipo</small></div></div>
+            <div class="flow__node" data-step="2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><div><b>Integración SIP</b><small>Troncal SIP conecta la PBX con el agente de voz</small></div></div>
+            <div class="flow__node" data-step="3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg></span><div><b>Agente IA de voz</b><small>Entiende el pedido y consulta el catálogo</small></div></div>
+            <div class="flow__node" data-step="4"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><b>API Python</b><small>Valida cliente, productos y reglas de reserva</small></div></div>
+            <div class="flow__node" data-step="5"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><b>PostgreSQL</b><small>Guarda pedido, cliente e historial</small></div></div>
+            <div class="flow__node" data-step="6"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></span><div><b>CRM (React)</b><small>El lead aparece en el pipeline del equipo</small></div></div>
           </div>
           <div class="flow__side">
-            <div class="flow__box" data-side="2"><b>Derivación a asesor:</b> si el cliente lo pide o el caso lo requiere, el agente transfiere la llamada a un interno por la PBX.</div>
-            <div class="flow__box" data-side="4"><b>Servidor SFTP:</b> guarda la grabación de la llamada, imágenes de productos y el detalle del pedido.</div>
+            <div class="flow__box" data-side="3"><b>Derivación a asesor:</b> si el cliente lo pide o el caso lo requiere, el agente transfiere la llamada a un interno de la PBX por SIP.</div>
+            <div class="flow__box" data-side="5"><b>Servidor SFTP:</b> guarda la grabación de la llamada, imágenes de productos y el detalle del pedido.</div>
           </div>
           <div class="flow__caption" aria-live="polite"></div>
           <div class="flow__docker">Todos los componentes se instalan en contenedores Docker en la infraestructura de Sofía.</div>
@@ -235,7 +236,8 @@
     const dot = document.createElement("span"); dot.className = "flow__dot"; flow.appendChild(dot);
     const steps = [
       "El cliente llama a la línea 800 de Sofía.",
-      "La PBX on-premise recibe la llamada y la envía al agente IA (o a un interno).",
+      "La PBX on-premise recibe la llamada de la línea 800 y la enruta.",
+      "Por la troncal SIP la llamada pasa al agente IA en tiempo real; por la misma vía puede volver a un interno de la PBX.",
       "El agente IA conversa por voz, identifica al cliente por CI/NIT y toma los productos y cantidades.",
       "La API en Python valida el pedido: cliente, códigos de producto, montos mínimos y fecha de entrega.",
       "El pedido se guarda en PostgreSQL y la grabación de la llamada en el servidor SFTP.",
