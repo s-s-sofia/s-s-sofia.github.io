@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <!-- Rutas relativas a la carpeta de la cotización para reutilizar audios, imágenes, productos y scripts -->
+  <base href="../cotizaciones/crm-agentes-ia/">
+  <title>Demo CRM de reservas con agentes IA | Servisofts × Sofía</title>
+  <link rel="icon" href="../../image/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=20261009b">
+  <link rel="stylesheet" href="crm-demo.css?v=20261021">
+</head>
+<body>
+  <main>
+    <!-- ============ DEMO DEL CRM ============ -->
+    <section class="section demo-sec" id="demo-crm">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Pruébelo</span>
+            <h2 class="display">Del pedido al <em>CRM</em>, en vivo.</h2>
+            <p class="lead">Llame al agente IA, haga el pedido con los productos reales de Sofía y vea cómo el agente lo registra y cae como lead en el CRM. Luego arrastre la tarjeta entre etapas o ábrala para ver el detalle.</p>
+          </div>
+        </div>
+
+        <ol class="demo-steps reveal">
+          <li>Llame al agente IA</li>
+          <li>Haga su pedido por voz</li>
+          <li>El lead cae en el CRM con sus productos</li>
+          <li>Arrástrelo entre etapas</li>
+        </ol>
+
+        <div class="demo reveal" data-crm-demo data-logo="../../image/logo.png" data-agent-id="agent_5601kp7m7w61ecctp6exk7kn8z8b" data-sheet-id="1MjivUxePy1M1fYBioJSIYbOTSkIbFKmDVd0PhYHsfPg">
+          <!-- Canal -->
+          <div class="demo__channel">
+            <!-- Canales Web y WhatsApp ocultos temporalmente (solo llamada). Para reactivarlos: quitar "hidden" de .chan-tabs,
+                 de la pantalla web y de .crm__filters, restaurar los totales por canal de .crm__foot y el filtro de leads en crm-demo.js -->
+            <div class="chan-tabs" role="tablist" aria-label="Canal del pedido" hidden>
+              <button type="button" role="tab" aria-selected="false" data-chan="web"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Web</button>
+              <button type="button" role="tab" aria-selected="false" data-chan="wa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</button>
+              <button type="button" role="tab" aria-selected="true" data-chan="call"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamada</button>
+            </div>
+            <div class="device">
+              <!-- Web: catálogo de pedidos -->
+              <div class="screen" data-screen="web" hidden>
+                <div class="scr-head"><span class="scr-head__logo"></span><div><b>Pedidos Sofía</b><small>Catálogo en línea para clientes</small></div></div>
+                <div data-shop-view style="display:contents">
+                  <div class="shop__tools">
+                    <input class="shop__search" type="search" placeholder="Buscar por nombre o código…" aria-label="Buscar producto">
+                    <div class="shop__chips"></div>
+                  </div>
+                  <div class="shop__list"></div>
+                  <div class="shop__cart"><div data-cart-info></div><button class="btn-sm" type="button" data-cart-go>Continuar →</button></div>
+                </div>
+                <div class="checkout" data-checkout hidden>
+                  <h4>Confirmar pedido</h4>
+                  <label>Cliente<input data-f="cliente" value="Minimarket San Juan"></label>
+                  <label>CI o NIT (código de cliente)<input data-f="ci" value="77•••30"></label>
+                  <label>Ciudad<select data-f="ciudad"><option>Santa Cruz</option><option>Cochabamba</option><option>La Paz</option><option>Tarija</option><option>Beni</option><option>El Alto</option></select></label>
+                  <label>Entrega<select data-f="fecha"><option>Mañana</option><option>Pasado mañana</option><option>Jueves</option><option>Viernes</option></select></label>
+                  <ul data-checkout-list></ul>
+                  <div class="checkout__actions"><button class="btn-sm btn-sm--ghost" type="button" data-checkout-back>← Editar</button><button class="btn-sm" type="button" data-checkout-send>Enviar pedido</button></div>
+                </div>
+              </div>
+
+              <!-- WhatsApp -->
+              <div class="screen" data-screen="wa" hidden>
+                <div class="scr-head"><span class="scr-head__logo"></span><div><b>Sofía · Pedidos</b><small>Cuenta oficial de empresa · agente IA</small></div></div>
+                <div class="wa"><p style="margin:auto;text-align:center;font-size:12px;color:var(--muted)">Presione “Reproducir” para ver cómo el agente IA atiende un pedido por WhatsApp, incluso por nota de voz.</p></div>
+                <div class="scr-foot"><button class="btn-sm" type="button" data-wa-play>▶ Reproducir conversación</button></div>
+              </div>
+
+              <!-- Llamada -->
+              <div class="screen" data-screen="call">
+                <div class="call">
+                  <div class="call__top">
+                    <div class="call__avatar">IA</div>
+                    <div class="call__name">Sofía · Pedidos</div>
+                    <div class="call__status">Agente IA de voz</div>
+                    <div class="call__wave"></div>
+                  </div>
+                  <div class="call__transcript"></div>
+                  <div class="call__actions">
+                    <button class="call__btn call__btn--answer" type="button" data-call-answer aria-label="Llamar al agente IA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button>
+                    <button class="call__btn call__btn--end" type="button" data-call-end aria-label="Colgar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo__link" aria-hidden="true">El pedido cae en el CRM</div>
+
+          <!-- CRM -->
+          <div class="crm">
+            <div class="crm__bar">
+              <div class="crm__brand"><span>CRM</span><b>Sofía · Pedidos</b></div>
+              <div class="crm__filters" role="group" aria-label="Filtrar por canal" hidden>
+                <button type="button" data-f="all" aria-pressed="true">Todos</button>
+                <button type="button" data-f="web" aria-pressed="false">Web</button>
+                <button type="button" data-f="wa" aria-pressed="false">WhatsApp</button>
+                <button type="button" data-f="call" aria-pressed="false">Llamada</button>
+              </div>
+              <div class="crm__stats"><div><small>Pedidos abiertos</small><b data-k="count">0</b></div><div><small>Unidades</small><b data-k="units">0</b></div></div>
+            </div>
+            <div class="crm__board"></div>
+            <div class="crm__foot crm__foot--single">
+              <div>Pedidos por llamada<b data-k="call">0</b><div class="bar"><i data-bar="call"></i></div></div>
+            </div>
+            <aside class="drawer" aria-hidden="true" aria-label="Ficha del pedido"><div class="drawer__head"></div><div class="drawer__body"></div></aside>
+            <div class="crm__toast" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="demo__note">Demo ilustrativa con los productos y códigos reales de Sofía; los clientes y pedidos son de ejemplo, salvo las llamadas reales marcadas. Las imágenes de productos se mostrarán al agregarlas al catálogo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="../../image/logo.png" alt="Sofía">
+        <div>Demo para <b>Sofía Ltda.</b><br>por <b>Servisofts SRL</b></div>
+      </div>
+      <div>© <span data-year>2026</span> Servisofts SRL</div>
+    </div>
+  </footer>
+
+  <script src="../../index.js?v=20261009"></script>
+  <script src="productos.js?v=20261006"></script>
+  <script src="crm-demo.js?v=20261021"></script>
+</body>
+</html>
